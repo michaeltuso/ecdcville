@@ -1,0 +1,64 @@
+---
+import '@fontsource/open-sans/latin-400.css';
+import '@fontsource/playfair-display/latin-400.css';
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const siteName = 'Charlottesville English Country Dance';
+const { title, description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const links = [
+  { href: url('/'), label: 'Home' },
+  { href: url('/about/'), label: 'About' },
+  { href: url('/schedule/'), label: 'Schedule' },
+  { href: url('/contacts/'), label: 'Contacts' },
+  { href: url('/directions/'), label: 'Directions' },
+];
+const isHome = Astro.url.pathname === url('/');
+const SiteName = isHome ? 'h1' : 'p';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+  </head>
+  <body>
+    <header class="site-header">
+      <SiteName class="site-name">{siteName}</SiteName>
+      <nav aria-label="Main">
+        <ul>
+          {
+            links.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

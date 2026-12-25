@@ -1,0 +1,151 @@
+# Pages CMS (https://pagescms.org) editing forms. Field names must match src/content.config.ts.
+
+# Every content file sits directly in src/content, so this relative path is right for all of them.
+media:
+  input: src/assets/photos
+  output: ../assets/photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home.md
+    operations: { create: false, delete: false }
+    fields:
+      - name: nextDance
+        label: Next dance
+        type: object
+        fields:
+          - name: date
+            label: Date
+            description: Clear the date to hide the "Next dance" section, for example over the summer.
+            type: date
+          - name: details
+            label: Place and time
+            type: string
+          - name: caller
+            label: Caller
+            type: string
+          - name: musicians
+            label: Musicians
+            type: string
+            list: true
+          - name: note
+            label: Note
+            type: text
+      - name: photos
+        label: Slideshow photos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: body
+        label: Text
+        type: rich-text
+      - name: description
+        label: Description for search engines
+        type: text
+
+  - name: schedule
+    label: Dance schedule
+    type: file
+    path: src/content/schedule.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: dances
+        label: Dances
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date}: {leaders}'
+        fields:
+          - name: date
+            label: Date
+            description: Written the way it should appear, for example "Sep 11, 2026" or "July-August 2026".
+            type: string
+            required: true
+          - name: leaders
+            label: Dance leader(s)
+            type: string
+          - name: musicians
+            label: Musicians
+            type: text
+          - name: notes
+            label: Notes
+            description: Anything unusual, such as a change of location.
+            type: text
+
+  - name: about
+    label: About page
+    type: file
+    path: src/content/about.md
+    operations: { create: false, delete: false }
+    fields: &page
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+      - name: description
+        label: Description for search engines
+        type: text
+
+  - name: contacts
+    label: Contacts page
+    type: file
+    path: src/content/contacts.md
+    operations: { create: false, delete: false }
+    fields: *page
+
+  - name: directions
+    label: Directions page
+    type: file
+    path: src/content/directions.md
+    operations: { create: false, delete: false }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+      - name: map
+        label: Map pin
+        type: object
+        fields:
+          - name: latitude
+            label: Latitude
+            type: number
+            required: true
+          - name: longitude
+            label: Longitude
+            type: number
+            required: true
+      - name: description
+        label: Description for search engines
+        type: text

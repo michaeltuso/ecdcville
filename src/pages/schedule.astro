@@ -1,0 +1,114 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const schedule = await getEntry('schedule', 'schedule');
+if (!schedule) throw new Error('src/content/schedule.yml is missing');
+
+const { title, dances } = schedule.data;
+---
+
+<Layout
+  title="Schedule"
+  description="Dates, dance leaders and musicians for upcoming Charlottesville English Country Dances."
+>
+  <div class="content wide">
+    <h1 id="schedule-title">{title}</h1>
+    <table aria-labelledby="schedule-title">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Dance Leader(s)</th>
+          <th scope="col">Musicians</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          dances.map(({ date, leaders, musicians, notes }) => (
+            <tr>
+              <th scope="row">{date}</th>
+              <td data-label="Dance Leader(s)">{leaders}</td>
+              <td data-label="Musicians">{musicians}</td>
+              <td data-label="Notes">{notes}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</Layout>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+    border: 1px solid #000;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th:first-child {
+    width: 18%;
+  }
+
+  th:nth-child(2) {
+    width: 22%;
+  }
+
+  th:nth-child(4) {
+    width: 22%;
+  }
+
+  tbody th {
+    font-weight: normal;
+  }
+
+  /* On phones each dance becomes its own block, with the column name in front of each value. */
+  @media (max-width: 640px) {
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      margin-bottom: 16px;
+      border: 1px solid #000;
+    }
+
+    tbody th,
+    td {
+      width: auto;
+      border: 0;
+    }
+
+    tbody th:first-child {
+      width: auto;
+      background: var(--header);
+      font-weight: bold;
+    }
+
+    td::before {
+      content: attr(data-label) ': ';
+      font-weight: bold;
+    }
+
+    td:empty {
+      display: none;
+    }
+  }
+</style>

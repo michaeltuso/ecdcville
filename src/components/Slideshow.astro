@@ -1,0 +1,214 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  photos: { image: ImageMetadata; caption?: string }[];
+}
+
+const photos = await Promise.all(
+  Astro.props.photos.map(async ({ image, caption }) => ({
+    image,
+    caption,
+    full: await getImage({ src: image, width: Math.min(image.width, 1800) }),
+  })),
+);
+---
+
+<section class="slideshow" aria-roledescription="carousel" aria-label="Photos of our dances">
+  <div class="controls" hidden>
+    <button type="button" class="previous" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg>
+    </button>
+    <button type="button" class="next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg>
+    </button>
+    <button type="button" class="toggle">Pause</button>
+  </div>
+  <div class="track" role="group" aria-label="Photos" tabindex="0">
+    {
+      photos.map(({ image, caption, full }, index) => (
+        <figure role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`}>
+          <a href={full.src} aria-label={`View full photo${caption ? `: ${caption}` : ''}`}>
+            <Image
+              src={image}
+              alt=""
+              widths={[480, 800, 1200, 1800]}
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+            />
+          </a>
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+  <p class="visually-hidden" role="status"></p>
+</section>
+
+<script>
+  const secondsPerPhoto = 5;
+
+  for (const slideshow of document.querySelectorAll<HTMLElement>('.slideshow')) {
+    const track = slideshow.querySelector<HTMLElement>('.track')!;
+    const controls = slideshow.querySelector<HTMLElement>('.controls')!;
+    const toggle = slideshow.querySelector<HTMLButtonElement>('.toggle')!;
+    const status = slideshow.querySelector<HTMLElement>('[role="status"]')!;
+    const count = track.children.length;
+    if (count < 2) continue;
+
+    // While a scroll is under way, `target` is the photo it is heading for, so quick clicks add up.
+    let target: number | undefined;
+    let settle: number | undefined;
+    let shown = 0;
+    let announce = false;
+    let timer: number | undefined;
+
+    const current = () => target ?? Math.round(track.scrollLeft / track.clientWidth);
+    const show = (index: number) => {
+      target = (index + count) % count;
+      track.scrollTo({ left: target * track.clientWidth });
+    };
+    const setPlaying = (playing: boolean) => {
+      clearInterval(timer);
+      timer = playing
+        ? window.setInterval(() => document.hidden || show(current() + 1), secondsPerPhoto * 1000)
+        : undefined;
+      toggle.textContent = playing ? 'Pause' : 'Play';
+    };
+    const step = (by: number) => {
+      setPlaying(false);
+      announce = true;
+      show(current() + by);
+    };
+
+    slideshow.querySelector('.previous')!.addEventListener('click', () => step(-1));
+    slideshow.querySelector('.next')!.addEventListener('click', () => step(1));
+    toggle.addEventListener('click', () => {
+      const play = timer === undefined;
+      setPlaying(play);
+      if (play) show(current() + 1);
+    });
+
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        const swiped = target === undefined;
+        target = undefined;
+        const index = current();
+        if (swiped && index !== shown) setPlaying(false);
+        shown = index;
+        if (announce) status.textContent = `Photo ${index + 1} of ${count}`;
+        announce = false;
+      }, 150);
+    });
+
+    setPlaying(true);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .slideshow {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 14px;
+  }
+
+  .track {
+    display: flex;
+    height: min(500px, 75vw);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  figure {
+    position: relative;
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: center;
+  }
+
+  figure a,
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  figure :global(img) {
+    object-fit: cover;
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 90px;
+    background: rgb(14 33 41 / 73%);
+    color: #ffe100;
+    font: clamp(18px, 3.5vw, 35px) / 1.25 'Playfair Display', serif;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  button {
+    position: absolute;
+    z-index: 1;
+    border: 0;
+    background: rgb(14 33 41 / 60%);
+    color: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:hover {
+    background: rgb(14 33 41 / 90%);
+  }
+
+  button:focus-visible {
+    outline: 3px solid #ffe100;
+    outline-offset: -3px;
+  }
+
+  .previous,
+  .next {
+    top: calc(50% - 24px);
+    width: 44px;
+    height: 48px;
+    padding: 8px;
+  }
+
+  .previous {
+    left: 0;
+  }
+
+  .next {
+    right: 0;
+  }
+
+  .toggle {
+    top: 8px;
+    right: 8px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
+</style>

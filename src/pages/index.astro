@@ -1,0 +1,77 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Slideshow from '../components/Slideshow.astro';
+
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('src/content/home.md is missing');
+
+const { Content } = await render(home);
+const { description, nextDance, photos } = home.data;
+
+// Dates are stored without a time, which means midnight UTC; format in UTC so the day never shifts.
+const date = nextDance?.date?.toLocaleDateString('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout description={description}>
+  {photos.length > 0 && <Slideshow photos={photos} />}
+  {
+    nextDance && date && (
+      <section class="next-dance">
+        <h2>Next dance is {date}</h2>
+        {nextDance.details && <p class="details">{nextDance.details}</p>}
+        {nextDance.caller && <p>Caller: {nextDance.caller}</p>}
+        {nextDance.musicians.length > 0 && (
+          <>
+            <p id="musicians">Musicians:</p>
+            <ul aria-labelledby="musicians">
+              {nextDance.musicians.map((musician) => (
+                <li>{musician}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        {nextDance.note && <p>{nextDance.note}</p>}
+      </section>
+    )
+  }
+  <div class="content narrow">
+    <Content />
+  </div>
+</Layout>
+
+<style>
+  .next-dance {
+    max-width: 585px;
+    margin: 20px auto;
+    padding-inline: 16px;
+    color: var(--accent);
+    font-weight: bold;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  p {
+    margin: 14px 0 0;
+  }
+
+  .details {
+    margin-top: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

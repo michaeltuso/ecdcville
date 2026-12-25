@@ -1,0 +1,29 @@
+---
+interface Props {
+  latitude: number;
+  longitude: number;
+}
+
+const { latitude, longitude } = Astro.props;
+const bbox = [longitude - 0.01, latitude - 0.006, longitude + 0.01, latitude + 0.006].join(',');
+const embed = `https://www.openstreetmap.org/export/embed.html?${new URLSearchParams({
+  bbox,
+  layer: 'mapnik',
+  marker: `${latitude},${longitude}`,
+})}`;
+const directions = `https://www.google.com/maps/dir/?${new URLSearchParams({
+  api: '1',
+  destination: `${latitude},${longitude}`,
+})}`;
+---
+
+<iframe src={embed} title="Map of the dance location" loading="lazy"></iframe>
+<p><a href={directions}>Get driving directions in Google Maps</a></p>
+
+<style>
+  iframe {
+    width: 100%;
+    height: min(560px, 80vh);
+    border: 1px solid #ccc;
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Map from '../components/Map.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { title, description, map } = page.data;
+const { Content } = await render(page);
+---
+
+<Layout title={title} description={description}>
+  <div class="content">
+    <h1>{title}</h1>
+    <Content />
+    {map && <Map {...map} />}
+  </div>
+</Layout>
