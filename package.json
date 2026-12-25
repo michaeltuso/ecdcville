@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/open-sans": "^6.0.0",
-    "@fontsource/playfair-display": "^6.0.0",
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "astro": "^7.5.3"
   },
   "packageManager": "pnpm@12.30.1"

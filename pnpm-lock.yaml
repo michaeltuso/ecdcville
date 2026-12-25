@@ -189,11 +189,11 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@fontsource/open-sans':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/playfair-display':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^5.3.1
+        version: 5.3.1
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
@@ -405,11 +405,11 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource/open-sans@6.0.0':
-    resolution: {integrity: sha512-tI0dZ7bR+4yudOZlqBDViEOsSEaFtS/7ABFz5Vue9sJshM1UtsWidYqu4pAaCzbRLwIbtpxsXh7QPCLJsyko2Q==}
+  '@fontsource/open-sans@5.3.1':
+    resolution: {integrity: sha512-wlDkPKQM9qrD98W/7UfeAMv3fBcBX8WZo+EqhFK4ePRCvEAe1LELSz6KJ1UQYa44x9fTXMBOolQZ8lsGx4Q5Rw==}
 
-  '@fontsource/playfair-display@6.0.0':
-    resolution: {integrity: sha512-2bn/RUl+AumclZLBf3w1CVtU866YfQ3u/xX9PYVU72Dm9fhrhVmOXZwOQJIjxDRM1rFqark4lSnqSmK8L/YKzw==}
+  '@fontsource/playfair-display@5.3.1':
+    resolution: {integrity: sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1796,9 +1796,9 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource/open-sans@6.0.0': {}
+  '@fontsource/open-sans@5.3.1': {}
 
-  '@fontsource/playfair-display@6.0.0': {}
+  '@fontsource/playfair-display@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true
