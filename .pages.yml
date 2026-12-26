@@ -66,13 +66,16 @@ content:
   - name: schedule
     label: Dance schedule
     type: file
-    path: src/content/schedule.yml
+    path: src/content/schedule.md
     operations: { create: false, delete: false }
     fields:
       - name: title
         label: Heading
         type: string
         required: true
+      - name: body
+        label: Text above the table
+        type: rich-text
       - name: dances
         label: Dances
         type: object
@@ -96,56 +99,61 @@ content:
             label: Notes
             description: Anything unusual, such as a change of location.
             type: text
+      - name: menuPosition
+        label: Menu position
+        description: Smaller numbers come first. Home is always first.
+        type: number
 
-  - name: about
-    label: About page
-    type: file
-    path: src/content/about.md
-    operations: { create: false, delete: false }
-    fields: &page
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: body
-        label: Text
-        type: rich-text
-      - name: description
-        label: Description for search engines
-        type: text
-
-  - name: contacts
-    label: Contacts page
-    type: file
-    path: src/content/contacts.md
-    operations: { create: false, delete: false }
-    fields: *page
-
-  - name: directions
-    label: Directions page
-    type: file
-    path: src/content/directions.md
-    operations: { create: false, delete: false }
+  # Any other Markdown file in the folder is a page. Editors can add pages but not rename or delete
+  # them, because that would break links; do that on GitHub.
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content
+    subfolders: false
+    exclude: [home.md, schedule.md]
+    filename: '{primary}.md'
+    operations: { create: true, rename: false, delete: false }
+    view:
+      primary: title
+      fields: [title, showInMenu, menuPosition]
+      sort: [menuPosition, title]
+      default:
+        sort: menuPosition
+        order: asc
     fields:
       - name: title
         label: Title
+        description: A new page's address is made from its first title, so "Workshops" becomes /workshops/.
         type: string
         required: true
       - name: body
         label: Text
         type: rich-text
+      - name: showInMenu
+        label: Show in menu
+        description: When this is off, the page is still public at its address.
+        type: boolean
+        default: false
+      - name: menuLabel
+        label: Menu name
+        description: Only needed if the title is too long for the menu.
+        type: string
+      - name: menuPosition
+        label: Menu position
+        description: Smaller numbers come first. Leave blank to put the page last.
+        type: number
       - name: map
         label: Map pin
+        description: Optional. Fill in both numbers to show a map under the text.
         type: object
         fields:
           - name: latitude
             label: Latitude
             type: number
-            required: true
           - name: longitude
             label: Longitude
             type: number
-            required: true
       - name: description
         label: Description for search engines
         type: text

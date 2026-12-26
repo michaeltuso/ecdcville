@@ -5,6 +5,8 @@ import { z } from 'astro/zod';
 // The CMS may save a cleared field as null or an empty string; treat both as "not set".
 const blankToUndefined = (value: unknown) => (value === null || value === '' ? undefined : value);
 const optionalText = z.preprocess(blankToUndefined, z.string().optional());
+// Smaller numbers come first in the menu; pages without one go last.
+const menuPosition = z.preprocess(blankToUndefined, z.number().default(1000));
 const base = './src/content';
 
 const home = defineCollection({
@@ -31,22 +33,36 @@ const home = defineCollection({
     }),
 });
 
+// Every other Markdown file is a page, at an address that matches its file name.
 const pages = defineCollection({
-  loader: glob({ base, pattern: '{about,contacts,directions}.md' }),
+  loader: glob({ base, pattern: ['*.md', '!home.md', '!schedule.md'] }),
   schema: z.object({
     title: z.string(),
     description: optionalText,
-    map: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
+    showInMenu: z.preprocess(blankToUndefined, z.boolean().default(false)),
+    menuLabel: optionalText,
+    menuPosition,
+    map: z
+      .object({
+        latitude: z.preprocess(blankToUndefined, z.number().optional()),
+        longitude: z.preprocess(blankToUndefined, z.number().optional()),
+      })
+      .nullish(),
   }),
 });
 
 const schedule = defineCollection({
-  loader: glob({ base, pattern: 'schedule.yml' }),
+  loader: glob({ base, pattern: 'schedule.md' }),
   schema: z.object({
     title: z.string(),
+    menuPosition,
     dances: z.array(
       z.object({
-        date: z.string(),
+        // Shown as written, but YAML turns something like 2026-12-11 into a date object.
+        date: z.preprocess(
+          (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
+          z.string(),
+        ),
         leaders: optionalText,
         musicians: optionalText,
         notes: optionalText,

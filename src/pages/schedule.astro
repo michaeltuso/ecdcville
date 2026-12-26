@@ -1,11 +1,12 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
 const schedule = await getEntry('schedule', 'schedule');
-if (!schedule) throw new Error('src/content/schedule.yml is missing');
+if (!schedule) throw new Error('src/content/schedule.md is missing');
 
 const { title, dances } = schedule.data;
+const { Content } = await render(schedule);
 ---
 
 <Layout
@@ -14,6 +15,7 @@ const { title, dances } = schedule.data;
 >
   <div class="content wide">
     <h1 id="schedule-title">{title}</h1>
+    <Content />
     <table aria-labelledby="schedule-title">
       <thead>
         <tr>

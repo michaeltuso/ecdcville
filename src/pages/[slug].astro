@@ -17,6 +17,6 @@ const { Content } = await render(page);
   <div class="content">
     <h1>{title}</h1>
     <Content />
-    {map && <Map {...map} />}
+    {map?.latitude && map.longitude && <Map latitude={map.latitude} longitude={map.longitude} />}
   </div>
 </Layout>

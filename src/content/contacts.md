@@ -1,6 +1,8 @@
 ---
 title: Contacts
 description: Contact the Charlottesville English Country Dance committee, join the email list, and find other dance groups nearby.
+showInMenu: true
+menuPosition: 30
 ---
 
 ## Charlottesville English Country Dance Committee

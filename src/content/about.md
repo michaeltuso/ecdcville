@@ -1,6 +1,8 @@
 ---
 title: About
 description: What English Country dancing is, a brief history, and the story of the Charlottesville dance series.
+showInMenu: true
+menuPosition: 10
 ---
 
 English Country dancing is the precurser to modern contra dancing and Scottish Country dancing. All three forms share a common set of formations (longways, square, and round sets) and figures (circle, rights and lefts, figure eight, hey, etc.). The movement style is the dance walk, i.e., walking in time to the music, with a light step and elevated carriage.

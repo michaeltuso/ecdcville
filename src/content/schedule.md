@@ -1,4 +1,6 @@
+---
 title: Dance Schedule 2025-2026 (7:30 - 9:30 PM)
+menuPosition: 20
 dances:
   - date: Sep 11, 2026
     leaders: Robert LaRue
@@ -34,3 +36,4 @@ dances:
   - date: July-August 2026
     leaders: No Dance
     musicians: No Dance
+---

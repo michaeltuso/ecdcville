@@ -11,6 +11,8 @@ here, and the site updates a minute or two later.
 If a change doesn't show up, look at the **Actions** tab. When a build fails, the site stays as it was.
 
 - All text is in `src/content`, and photos are in `src/assets/photos`.
+- `home.md` and `schedule.md` have their own layouts. Every other file there is a page, so `workshops.md` would be
+  at `/workshops/`. Rename or delete pages on GitHub, not in the CMS.
 - `.pages.yml` defines the editing forms. If you add or rename a field, change `src/content.config.ts` too.
 
 ## Working on the code
