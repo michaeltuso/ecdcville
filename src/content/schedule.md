@@ -1,5 +1,6 @@
 ---
 title: Dance Schedule 2025-2026 (7:30 - 9:30 PM)
+description: Dates, dance leaders and musicians for upcoming Charlottesville English Country Dances.
 dances:
   - date: Sep 11, 2026
     leaders: Robert LaRue

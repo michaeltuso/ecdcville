@@ -15,7 +15,7 @@ settings:
 
 content:
   - name: home
-    label: Home page
+    label: Home
     type: file
     path: src/content/home.md
     operations: { create: false, delete: false }
@@ -99,9 +99,12 @@ content:
             label: Notes
             description: Anything unusual, such as a change of location.
             type: text
+      - name: description
+        label: Description for search engines
+        type: text
 
   - name: about
-    label: About page
+    label: About
     type: file
     path: src/content/about.md
     operations: { create: false, delete: false }
@@ -118,14 +121,14 @@ content:
         type: text
 
   - name: contacts
-    label: Contacts page
+    label: Contacts
     type: file
     path: src/content/contacts.md
     operations: { create: false, delete: false }
     fields: *page
 
   - name: directions
-    label: Directions page
+    label: Directions
     type: file
     path: src/content/directions.md
     operations: { create: false, delete: false }

@@ -54,6 +54,7 @@ const schedule = defineCollection({
   loader: glob({ base, pattern: 'schedule.md' }),
   schema: z.object({
     title: z.string(),
+    description: optionalText,
     dances: z.array(
       z.object({
         // Shown as written, but YAML turns something like 2026-12-11 into a date object.

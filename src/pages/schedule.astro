@@ -5,14 +5,11 @@ import Layout from '../layouts/Layout.astro';
 const schedule = await getEntry('schedule', 'schedule');
 if (!schedule) throw new Error('src/content/schedule.md is missing');
 
-const { title, dances } = schedule.data;
+const { title, description, dances } = schedule.data;
 const { Content } = await render(schedule);
 ---
 
-<Layout
-  title="Schedule"
-  description="Dates, dance leaders and musicians for upcoming Charlottesville English Country Dances."
->
+<Layout title="Schedule" description={description}>
   <div class="content wide">
     <h1 id="schedule-title">{title}</h1>
     <Content />
