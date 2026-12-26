@@ -5,8 +5,6 @@ import { z } from 'astro/zod';
 // The CMS may save a cleared field as null or an empty string; treat both as "not set".
 const blankToUndefined = (value: unknown) => (value === null || value === '' ? undefined : value);
 const optionalText = z.preprocess(blankToUndefined, z.string().optional());
-// Smaller numbers come first in the menu; pages without one go last.
-const menuPosition = z.preprocess(blankToUndefined, z.number().default(1000));
 const base = './src/content';
 
 const home = defineCollection({
@@ -41,7 +39,8 @@ const pages = defineCollection({
     description: optionalText,
     showInMenu: z.preprocess(blankToUndefined, z.boolean().default(false)),
     menuLabel: optionalText,
-    menuPosition,
+    // Smaller numbers come first in the menu; pages without one go last.
+    menuPosition: z.preprocess(blankToUndefined, z.number().default(1000)),
     map: z
       .object({
         latitude: z.preprocess(blankToUndefined, z.number().optional()),
@@ -55,7 +54,6 @@ const schedule = defineCollection({
   loader: glob({ base, pattern: 'schedule.md' }),
   schema: z.object({
     title: z.string(),
-    menuPosition,
     dances: z.array(
       z.object({
         // Shown as written, but YAML turns something like 2026-12-11 into a date object.

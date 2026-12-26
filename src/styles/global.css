@@ -115,6 +115,30 @@ a {
   height: auto;
 }
 
+.content table {
+  width: 100%;
+  margin: 0 0 16px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.content th,
+.content td {
+  padding: 6px 8px;
+  border: 1px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* A table too wide for a phone scrolls sideways instead of stretching the page. */
+@media (max-width: 640px) {
+  .content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

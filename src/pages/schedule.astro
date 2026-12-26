@@ -16,7 +16,7 @@ const { Content } = await render(schedule);
   <div class="content wide">
     <h1 id="schedule-title">{title}</h1>
     <Content />
-    <table aria-labelledby="schedule-title">
+    <table class="schedule" aria-labelledby="schedule-title">
       <thead>
         <tr>
           <th scope="col">Date</th>
@@ -42,74 +42,55 @@ const { Content } = await render(schedule);
 </Layout>
 
 <style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  th,
-  td {
-    padding: 6px 8px;
-    border: 1px solid #000;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th:first-child {
+  .schedule th:first-child {
     width: 18%;
   }
 
-  th:nth-child(2) {
+  .schedule th:nth-child(2),
+  .schedule th:nth-child(4) {
     width: 22%;
   }
 
-  th:nth-child(4) {
-    width: 22%;
-  }
-
-  tbody th {
+  .schedule tbody th {
     font-weight: normal;
   }
 
   /* On phones each dance becomes its own block, with the column name in front of each value. */
   @media (max-width: 640px) {
-    table,
-    tbody,
-    tr,
-    tbody th,
-    td {
+    .schedule,
+    .schedule tbody,
+    .schedule tr,
+    .schedule tbody th,
+    .schedule td {
       display: block;
     }
 
-    thead {
+    .schedule thead {
       display: none;
     }
 
-    tr {
+    .schedule tr {
       margin-bottom: 16px;
       border: 1px solid #000;
     }
 
-    tbody th,
-    td {
-      width: auto;
+    .schedule tbody th,
+    .schedule td {
       border: 0;
     }
 
-    tbody th:first-child {
+    .schedule tbody th {
       width: auto;
       background: var(--header);
       font-weight: bold;
     }
 
-    td::before {
+    .schedule td::before {
       content: attr(data-label) ': ';
       font-weight: bold;
     }
 
-    td:empty {
+    .schedule td:empty {
       display: none;
     }
   }

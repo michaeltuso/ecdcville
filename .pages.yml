@@ -99,19 +99,68 @@ content:
             label: Notes
             description: Anything unusual, such as a change of location.
             type: text
-      - name: menuPosition
-        label: Menu position
-        description: Smaller numbers come first. Home is always first.
-        type: number
 
-  # Any other Markdown file in the folder is a page. Editors can add pages but not rename or delete
-  # them, because that would break links; do that on GitHub.
+  - name: about
+    label: About page
+    type: file
+    path: src/content/about.md
+    operations: { create: false, delete: false }
+    fields: &page
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+      - name: description
+        label: Description for search engines
+        type: text
+
+  - name: contacts
+    label: Contacts page
+    type: file
+    path: src/content/contacts.md
+    operations: { create: false, delete: false }
+    fields: *page
+
+  - name: directions
+    label: Directions page
+    type: file
+    path: src/content/directions.md
+    operations: { create: false, delete: false }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+      - name: map
+        label: Map pin
+        type: object
+        fields:
+          - name: latitude
+            label: Latitude
+            type: number
+            required: true
+          - name: longitude
+            label: Longitude
+            type: number
+            required: true
+      - name: description
+        label: Description for search engines
+        type: text
+
+  # Any other Markdown file in the folder is an added page. Editors can add pages but not rename or
+  # delete them, because that would break links; do that on GitHub.
   - name: pages
-    label: Pages
+    label: Other pages
     type: collection
     path: src/content
     subfolders: false
-    exclude: [home.md, schedule.md]
+    exclude: [home.md, schedule.md, about.md, contacts.md, directions.md]
     filename: '{primary}.md'
     operations: { create: true, rename: false, delete: false }
     view:
@@ -141,7 +190,7 @@ content:
         type: string
       - name: menuPosition
         label: Menu position
-        description: Smaller numbers come first. Leave blank to put the page last.
+        description: About is 10, Schedule 20, Contacts 30 and Directions 40, so 25 goes between Schedule and Contacts. Leave blank to put the page last.
         type: number
       - name: map
         label: Map pin

@@ -2,7 +2,7 @@
 import '@fontsource/open-sans/latin-400.css';
 import '@fontsource/playfair-display/latin-400.css';
 import '../styles/global.css';
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
 
 interface Props {
@@ -16,17 +16,20 @@ const { title, description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-const schedule = await getEntry('schedule', 'schedule');
-const pages = await getCollection('pages', ({ data }) => data.showInMenu);
+// The gaps leave room for pages added in the CMS. If these change, update the help text in .pages.yml.
+const addedPages = await getCollection('pages', ({ data }) => data.showInMenu);
 const links = [
-  { href: url('/schedule/'), label: 'Schedule', position: schedule?.data.menuPosition ?? 0 },
-  ...pages.map(({ id, data }) => ({
+  { href: url('/'), label: 'Home', position: 0 },
+  { href: url('/about/'), label: 'About', position: 10 },
+  { href: url('/schedule/'), label: 'Schedule', position: 20 },
+  { href: url('/contacts/'), label: 'Contacts', position: 30 },
+  { href: url('/directions/'), label: 'Directions', position: 40 },
+  ...addedPages.map(({ id, data }) => ({
     href: url(`/${id}/`),
     label: data.menuLabel ?? data.title,
     position: data.menuPosition,
   })),
 ].sort((a, b) => a.position - b.position || a.label.localeCompare(b.label));
-links.unshift({ href: url('/'), label: 'Home', position: 0 });
 const isHome = Astro.url.pathname === url('/');
 const SiteName = isHome ? 'h1' : 'p';
 ---
